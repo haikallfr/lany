@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midnight LANY Aesthetics</title>
+  <meta
+    name="description"
+    content="Private music memory website with a midnight-blue aesthetic and custom audio player."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow glow-left" aria-hidden="true"></div>
+  <div class="background-glow glow-right" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="stars stars-secondary" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <section class="gate-screen hidden" id="gateScreen" aria-labelledby="gateTitle">
+      <div class="gate-content glass-panel">
+        <p class="eyebrow">Private Memory Player</p>
+        <h1 id="gateTitle">Midnight LANY Aesthetics</h1>
+        <p class="gate-copy">
+          Satu tempat kecil untuk lagu, kenangan, dan malam yang cuma milik kalian.
+        </p>
+        <button class="heart-button" id="enterButton" type="button" aria-haspopup="dialog">
+          <span class="heart-icon" aria-hidden="true">♡</span>
+          <span>Play Our Story</span>
+        </button>
+      </div>
+    </section>
+
+    <section
+      class="passcode-modal hidden"
+      id="passcodeModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="passcodeTitle"
+    >
+      <div class="modal-card glass-panel">
+        <button class="modal-close" id="skipPasscodeButton" type="button" aria-label="Lewati passcode">
+          Skip
+        </button>
+        <p class="eyebrow">Private Access</p>
+        <h2 id="passcodeTitle">Masukkan tanggal spesial kalian</h2>
+        <p class="modal-copy">Contoh format: <strong>2406</strong> atau isi sesuai kode yang kamu mau.</p>
+        <form id="passcodeForm" class="passcode-form">
+          <label class="sr-only" for="passcodeInput">Passcode</label>
+          <input
+            id="passcodeInput"
+            name="passcode"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="8"
+            placeholder="Your secret code"
+          >
+          <button class="primary-button" type="submit">Open Memory</button>
+        </form>
+        <p class="form-hint" id="passcodeHint">Kode default di file JS: <code>2406</code>.</p>
+      </div>
+    </section>
+
+    <section class="player-screen hidden" id="playerScreen" aria-labelledby="songTitle">
+      <div class="player-panel glass-panel">
+        <div class="player-layout">
+          <section class="player-main">
+            <div class="player-topline">
+              <p class="eyebrow">Now Playing</p>
+              <span class="status-pill" id="statusPill">Waiting</span>
+            </div>
+
+            <div class="art-stage">
+              <div class="album-ring"></div>
+              <div class="album-art" id="albumArt" aria-label="Album art"></div>
+            </div>
+
+            <div class="track-meta">
+              <h2 id="songTitle">Malibu Nights</h2>
+              <p id="songArtist">LANY</p>
+              <p class="dedication">"for the girl who makes midnight feel softer."</p>
+            </div>
+
+            <div class="progress-block">
+              <input
+                id="progressBar"
+                class="progress-bar"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                step="0.1"
+                aria-label="Song progress"
+              >
+              <div class="time-row">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button class="icon-button" id="restartButton" type="button" aria-label="Ulangi dari awal">
+                ↺
+              </button>
+              <button class="play-button" id="playPauseButton" type="button" aria-label="Putar atau jeda lagu">
+                <span id="playPauseIcon">▶</span>
+              </button>
+              <button class="icon-button" id="muteButton" type="button" aria-label="Mute atau unmute">
+                ♪
+              </button>
+            </div>
+          </section>
+
+          <aside class="playlist-card" aria-labelledby="playlistTitle">
+            <div class="playlist-head">
+              <div>
+                <p class="eyebrow">Selected Songs</p>
+                <h3 id="playlistTitle">Your Midnight Playlist</h3>
+              </div>
+              <span class="playlist-count" id="playlistCount">0 songs</span>
+            </div>
+            <div class="playlist" id="playlist"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="memoryAudio" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
